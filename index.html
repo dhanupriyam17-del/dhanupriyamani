@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel the World of Adventure</title>
+  <!-- Bootstrap 5.3.8 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <!-- Font Awesome 6 (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* custom adventure flair */
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f8f9fa;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #0a3b5b !important;
+    }
+    .navbar-brand i {
+      color: #e67e22;
+      margin-right: 8px;
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #1d3557 !important;
+      transition: 0.2s;
+    }
+    .nav-link:hover {
+      color: #e67e22 !important;
+      transform: translateY(-1px);
+    }
+    .btn-outline-success {
+      border-color: #1d3557;
+      color: #1d3557;
+    }
+    .btn-outline-success:hover {
+      background: #1d3557;
+      border-color: #1d3557;
+      color: #fff;
+    }
+    .carousel-item img {
+      height: 75vh;
+      object-fit: cover;
+      filter: brightness(0.7);
+    }
+    .carousel-caption {
+      bottom: 30%;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    }
+    .carousel-caption h2 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+    .carousel-caption p {
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+    .section-title {
+      font-weight: 700;
+      color: #0a3b5b;
+      border-left: 6px solid #e67e22;
+      padding-left: 18px;
+      margin-bottom: 2rem;
+    }
+    .card {
+      border: none;
+      border-radius: 20px;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      overflow: hidden;
+      height: 100%;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.12);
+    }
+    .card img {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .card-body {
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-weight: 700;
+      color: #1d3557;
+    }
+    .card-text i {
+      color: #e67e22;
+      margin-right: 6px;
+    }
+    .badge-adventure {
+      background: #e67e22;
+      color: #fff;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 30px;
+    }
+    .footer {
+      background: #0a3b5b;
+      color: #f1faee;
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer a {
+      color: #f1faee;
+      text-decoration: none;
+      font-weight: 400;
+      transition: 0.2s;
+    }
+    .footer a:hover {
+      color: #e67e22;
+      text-decoration: underline;
+    }
+    .social-icons a {
+      display: inline-block;
+      background: #1d3557;
+      color: #f1faee;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 38px;
+      margin: 0 6px;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      background: #e67e22;
+      color: #fff;
+      transform: scale(1.05);
+    }
+    .cta-section {
+      background: linear-gradient(135deg, #1d3557 0%, #0a3b5b 100%);
+      padding: 3.5rem 0;
+      border-radius: 40px;
+      margin: 2.5rem 0;
+      color: white;
+    }
+    .cta-section .btn-warning {
+      background: #e67e22;
+      border: none;
+      font-weight: 600;
+      padding: 12px 40px;
+      border-radius: 50px;
+    }
+    .cta-section .btn-warning:hover {
+      background: #d35400;
+      transform: scale(1.02);
+    }
+    .testimonial-card {
+      height: 100%;
+    }
+    .testimonial-card .card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 768px) {
+      .carousel-item img {
+        height: 55vh;
+      }
+      .carousel-caption h2 {
+        font-size: 2.2rem;
+      }
+      .carousel-caption p {
+        font-size: 1.1rem;
+      }
+      .cta-section {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-compass"></i> Adventure<span style="color:#e67e22;">World</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" 
+              aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="#"><i class="fas fa-home"></i> Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#destinations"><i class="fas fa-map-pin"></i> Destinations</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-globe"></i> Explore
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#"><i class="fas fa-mountain"></i> Mountains</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-umbrella-beach"></i> Beaches</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-city"></i> Cities</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fas fa-tree"></i> Forests</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+          </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search adventures..." aria-label="Search" />
+          <button class="btn btn-outline-success" type="submit"><i class="fas fa-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======= CAROUSEL with new images ======= -->
+  <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop&crop=center" class="d-block w-100" alt="Mountain adventure" />
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Conquer the peaks</h2>
+          <p>Feel the thrill of high altitudes</p>
+          <span class="badge-adventure"><i class="fas fa-flag"></i> 2026 tours</span>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop&crop=center" class="d-block w-100" alt="Beach paradise" />
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Endless horizons</h2>
+          <p>Discover untouched landscapes</p>
+          <span class="badge-adventure"><i class="fas fa-camera"></i> photo safari</span>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=1200&h=600&fit=crop&crop=center" class="d-block w-100" alt="Forest wilderness" />
+        <div class="carousel-caption d-none d-md-block">
+          <h2>Into the wild</h2>
+          <p>Rivers, forests, and raw nature</p>
+          <span class="badge-adventure"><i class="fas fa-binoculars"></i> wildlife</span>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <!-- ======= DESTINATIONS SECTION with varied images ======= -->
+  <div class="container my-5" id="destinations">
+    <h3 class="section-title"><i class="fas fa-map-marked-alt" style="color:#e67e22;"></i> Featured adventures</h3>
+    <div class="row g-4">
+      <!-- card 1 -->
+      <div class="col-md-4 d-flex align-items-stretch">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop&crop=center" class="card-img-top" alt="Alpine trek" />
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-mountain text-warning"></i> Alpine trek</h5>
+            <p class="card-text"><i class="fas fa-location-dot"></i> Swiss Alps · 7 days</p>
+            <p class="card-text"><small>Guided expedition, camping under stars.</small></p>
+            <a href="#" class="btn btn-outline-dark btn-sm mt-auto"><i class="fas fa-info-circle"></i> Details</a>
+          </div>
+        </div>
+      </div>
+      <!-- card 2 -->
+      <div class="col-md-4 d-flex align-items-stretch">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop&crop=center" class="card-img-top" alt="Island escape" />
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-umbrella-beach text-warning"></i> Island escape</h5>
+            <p class="card-text"><i class="fas fa-location-dot"></i> Maldives · 5 days</p>
+            <p class="card-text"><small>Kayak, snorkel, and relax.</small></p>
+            <a href="#" class="btn btn-outline-dark btn-sm mt-auto"><i class="fas fa-info-circle"></i> Details</a>
+          </div>
+        </div>
+      </div>
+      <!-- card 3 -->
+      <div class="col-md-4 d-flex align-items-stretch">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=600&h=400&fit=crop&crop=center" class="card-img-top" alt="Amazon expedition" />
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-tree text-warning"></i> Amazon expedition</h5>
+            <p class="card-text"><i class="fas fa-location-dot"></i> Brazil · 9 days</p>
+            <p class="card-text"><small>Jungle survival & wildlife spotting.</small></p>
+            <a href="#" class="btn btn-outline-dark btn-sm mt-auto"><i class="fas fa-info-circle"></i> Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CTA BANNER ======= -->
+  <div class="container">
+    <div class="cta-section text-center">
+      <h2 class="display-5 fw-bold"><i class="fas fa-globe-asia"></i> Ready to explore?</h2>
+      <p class="lead mb-4">Book your next adventure with us and get 60% off!</p>
+      <a href="#" class="btn btn-warning text-white"><i class="fas fa-ticket-alt"></i> Claim offer</a>
+    </div>
+  </div>
+
+  <!-- ======= WHY US / ICONS ======= -->
+  <div class="container my-5">
+    <div class="row text-center g-4">
+      <div class="col-md-3">
+        <i class="fas fa-shield-alt fa-3x" style="color:#e67e22;"></i>
+        <h5 class="mt-2 fw-bold">Safety first</h5>
+        <p class="text-muted small">Certified guides & insurance</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-users fa-3x" style="color:#e67e22;"></i>
+        <h5 class="mt-2 fw-bold">Small groups</h5>
+        <p class="text-muted small">Max 12 people per tour</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-leaf fa-3x" style="color:#e67e22;"></i>
+        <h5 class="mt-2 fw-bold">Eco-friendly</h5>
+        <p class="text-muted small">Carbon offset included</p>
+      </div>
+      <div class="col-md-3">
+        <i class="fas fa-headset fa-3x" style="color:#e67e22;"></i>
+        <h5 class="mt-2 fw-bold">24/7 support</h5>
+        <p class="text-muted small">We're here for you</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TESTIMONIAL with improved alignment ======= -->
+  <div class="container my-5">
+    <h3 class="section-title"><i class="fas fa-quote-left" style="color:#e67e22;"></i> Traveler stories</h3>
+    <div class="row g-4">
+      <div class="col-md-6 d-flex align-items-stretch">
+        <div class="card testimonial-card p-3 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-user-circle fa-3x text-secondary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">— Anna K.</h6>
+                <small class="text-muted">Alpine trek, 2025</small>
+              </div>
+            </div>
+            <p class="mt-2"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i> <br /> "The most breathtaking experience of my life. Guides were amazing!"</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 d-flex align-items-stretch">
+        <div class="card testimonial-card p-3 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <i class="fas fa-user-circle fa-3x text-secondary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">— Marco R.</h6>
+                <small class="text-muted">Amazon expedition, 2026</small>
+              </div>
+            </div>
+            <p class="mt-2"><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i><i class="fas fa-star text-warning"></i> <br /> "Felt like a true explorer. Every detail was perfectly organized."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= CONTACT / FOOTER ======= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5><i class="fas fa-compass"></i> AdventureWorld</h5>
+          <p class="small">Explore beyond the ordinary. Your journey starts here.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6><i class="fas fa-link"></i> Quick links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">Tours & dates</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Travel blog</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6><i class="fas fa-envelope"></i> Contact</h6>
+          <ul class="list-unstyled small">
+            <li><i class="fas fa-map-pin"></i> 123 Adventure St, Wanderlust City</li>
+            <li><i class="fas fa-phone"></i> +91 9750577724 -ADVENTURE</li>
+            <li><i class="fas fa-envelope"></i> testing@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="bg-light opacity-25" />
+      <div class="text-center small">
+        &copy; 2026 by Dhanupriya · Travel the World of Adventure
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (with Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-qY5pE3O1R1p6f5dFj1+2j5K5+5r5c5z5l5u5u5u5u5u5u5u5u5u5u5u5u5u5u5u5u" crossorigin="anonymous"></script>
+</body>
+</html>
